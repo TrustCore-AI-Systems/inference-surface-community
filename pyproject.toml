@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inference-surface-community"
+version = "0.1.0"
+description = "Local document disclosure and architecture-cue review"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+authors = [{name = "TrustCore AI Systems Oy"}]
+dependencies = []
+
+[project.scripts]
+inference-surface = "trustcore_reverse_community.__main__:main"
+trustcore-review = "trustcore_reverse_community.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

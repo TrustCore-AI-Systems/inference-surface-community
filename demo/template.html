@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Inference Surface — Community Edition</title>
+<style>
+:root{color-scheme:dark;--bg:#101820;--panel:#192630;--line:#364751;--ink:#f3f5f2;--muted:#aebdc3;--copper:#e0ad81;--green:#a4d5b9;--warn:#ffd098}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{width:min(1140px,100%);margin:auto;padding:clamp(20px,4vw,48px)}
+header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}
+.brand{font-size:.77rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);font-weight:700}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.13;margin:14px 0 10px;letter-spacing:-.03em}
+h2{font-size:1.2rem;margin:0 0 12px}.lead{max-width:780px;color:var(--muted);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.meta span{font-size:.8rem;border:1px solid var(--line);padding:4px 10px;border-radius:20px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;font-weight:650;color:var(--ink);background:#253641;border:1px solid #536a75;border-radius:9px;padding:9px 13px;cursor:pointer}
+button.primary{color:#161e21;background:var(--copper);border-color:var(--copper)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+textarea{width:100%;min-height:320px;resize:vertical;background:#101b22;border:1px solid #516570;border-radius:9px;color:var(--ink);padding:12px;font:14px/1.6 ui-monospace,monospace}
+.small{color:var(--muted);font-size:.85rem}.warning{border-left:3px solid var(--warn);padding:10px 12px;color:var(--warn);background:#2b2924;font-size:.88rem;margin:14px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.stat{background:#101b22;border:1px solid var(--line);padding:12px;border-radius:10px}.stat b{display:block;color:var(--copper);font-size:2rem;line-height:1.3}
+#findings{display:grid;gap:8px}.finding{padding:10px 12px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}.finding b{display:block;font-size:.9rem;color:var(--copper)}.finding p{margin:4px 0 0;font-size:.87rem}
+footer{color:var(--muted);font-size:.84rem;margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:760px){.columns{grid-template-columns:1fr}.panel{padding:16px}textarea{min-height:260px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">TrustCore AI Systems · Inference Surface Community</div>
+<h1>What does your draft reveal?</h1>
+<p class="lead">Review technical disclosure cues before publishing. See which types of architecture detail are mentioned, then decide what belongs in the public version.</p>
+<div class="meta"><span>Runs in your browser</span><span>No upload</span><span>Six public cue categories</span></div></header>
+<div class="columns">
+<section class="panel" aria-labelledby="input-title"><h2 id="input-title">01 / Review a draft</h2>
+<p class="small">Try the fictional example before and after editing, or paste your own text. The demo does not check for credentials.</p>
+<div class="controls"><button type="button" id="before">Before review</button><button type="button" id="after">After editing</button><button type="button" id="clear">Clear</button></div>
+<label for="draft" class="small">Draft text (maximum 2 MB)</label>
+<textarea id="draft" autocomplete="off" spellcheck="false" aria-describedby="privacy"></textarea>
+<div class="controls"><button type="button" id="scan" class="primary">Review cues</button></div>
+<p class="small" id="privacy">Text is processed in memory by this page. No analytics, storage or network requests are implemented. Use a trusted browser.</p></section>
+<section class="panel" aria-labelledby="result-title"><h2 id="result-title">02 / Cue inventory</h2>
+<div class="stats"><div class="stat"><b id="count">—</b><span class="small">Matched line/category pairs</span></div><div class="stat"><b id="categories">—</b><span class="small">Distinct categories</span></div></div>
+<p class="warning">Human review required. These counts are not a risk score. Zero matches does not mean safe to publish.</p>
+<p id="status" class="small" role="status" aria-live="polite"></p>
+<div id="findings"></div></section>
+</div>
+<footer>Independent, deterministic Community demonstration · Not an AI reconstruction engine or automatic publication approval. CLI disclosure-marker checks are separate. © 2026 TrustCore AI Systems Oy.</footer>
+</main>
+<script id="cue-engine">
+const RULES = __RULES_JSON__;
+const EXAMPLES = __EXAMPLES_JSON__;
+function scanCues(text) {
+  if (typeof text !== 'string' || text.includes('\u0000')) throw new Error('Expected text without NUL characters.');
+  if (new TextEncoder().encode(text).length > 2000000) throw new Error('Draft exceeds 2 MB.');
+  const findings = [];
+  const compiled = RULES.map(r => [r,new RegExp(r.pattern,'i')]);
+  const lines = text.split(/\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/);
+  for(let i=0;i<lines.length;i++) {
+    for(const [r,regex] of compiled) {
+      if(regex.test(lines[i])) findings.push({line:i+1,id:r.id,severity:'LOW',reason:r.reason});
+    }
+  }
+  findings.sort((a,b)=>a.line-b.line || (a.id<b.id?-1:a.id>b.id?1:0));
+  return {findings, categories:[...new Set(findings.map(f=>f.id))].sort()};
+}
+</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+function render() {
+  const target=byId('findings');
+  target.replaceChildren();
+  try {
+    const result=scanCues(byId('draft').value);
+    byId('count').textContent=String(result.findings.length);
+    byId('categories').textContent=String(result.categories.length);
+    byId('status').textContent=result.findings.length?'Review these lines in the source draft. Matched text is not copied into the report.':'No cues matched. Continue with manual review.';
+    // Prevent unbounded DOM growth. The counts above always represent all matches.
+    for(const finding of result.findings.slice(0,200)){
+      const row=document.createElement('div');row.className='finding';
+      const title=document.createElement('b');title.textContent='Line '+finding.line+' · '+finding.id;
+      const reason=document.createElement('p');reason.textContent=finding.reason;
+      row.append(title,reason);target.append(row);
+    }
+    if(result.findings.length>200){const note=document.createElement('p');note.className='small';note.textContent='Showing first 200 matches. Use the CLI for the full report.';target.append(note);}
+  } catch(error) {
+    byId('count').textContent='—';byId('categories').textContent='—';byId('status').textContent=error.message;
+  }
+}
+function selectExample(name){byId('draft').value=EXAMPLES[name];render();}
+byId('before').addEventListener('click',()=>selectExample('before'));
+byId('after').addEventListener('click',()=>selectExample('after'));
+byId('clear').addEventListener('click',()=>{byId('draft').value='';render();byId('draft').focus();});
+byId('scan').addEventListener('click',render);
+selectExample('before');
+</script>
+</body></html>
