@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="476" viewBox="0 0 1200 476" role="img" aria-labelledby="title description">
+  <title id="title">Three lines of a fictional release note and a reader’s architecture sketch</title>
+  <desc id="description">Lines 3 to 5 name an API gateway, a worker pool, a message broker and PostgreSQL. Only the flow of jobs from the broker to the workers is stated. The gateway and database connections are open questions. The scanner marks words. The diagram illustrates one possible interpretation.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#172631"/><stop offset="1" stop-color="#0b141c"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#285653" stop-opacity=".42"/><stop offset="1" stop-color="#16272b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.25" fill="#77aaa8" opacity=".27"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="476" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)" font-family="Arial, 'Liberation Sans', sans-serif">
+    <rect width="1200" height="476" fill="url(#paper)"/>
+    <rect x="628" width="572" height="476" fill="#101e25"/>
+    <rect x="628" width="572" height="476" fill="url(#grid)"/>
+    <ellipse cx="912" cy="250" rx="360" ry="260" fill="url(#light)"/>
+    <path d="M628 0V476M0 94H1200M0 386H1200" stroke="#38505a" stroke-width="1.5"/>
+    <g fill="none" stroke="#f1b484" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M42 32h17l9 9v22H42zM59 33v9h8M49 49h12m-12 7h8"/>
+    </g>
+    <text x="84" y="56" fill="#f3f5f4" font-size="26" font-weight="bold">architecture-draft.md</text>
+    <g font-size="16" letter-spacing="2" font-weight="bold" fill="#efb383">
+      <text x="586" y="54" text-anchor="end">EXCERPT</text>
+    </g>
+    <g fill="none" stroke="#93e0ca" stroke-width="2.5" stroke-linejoin="round">
+      <rect x="677" y="30" width="13" height="11" rx="2"/><rect x="665" y="54" width="13" height="11" rx="2"/><rect x="689" y="54" width="13" height="11" rx="2"/>
+      <path d="M683.5 41v6m-12 7v-7h24v7"/>
+    </g>
+    <text x="719" y="56" fill="#f3f5f4" font-size="26" font-weight="bold">A reader’s sketch</text>
+    <text x="1156" y="54" text-anchor="end" fill="#95deca" font-size="16" font-weight="bold" letter-spacing="2">FICTIONAL</text>
+    <path d="M73 122v231" stroke="#344854" stroke-width="1.5"/>
+    <g fill="#8ea3af" font-family="monospace" font-size="20" text-anchor="end">
+      <text x="54" y="161">03</text><text x="54" y="230">04</text><text x="54" y="339">05</text>
+    </g>
+    <g fill="#e9b282" fill-opacity=".12" stroke="#e9b282" stroke-opacity=".23">
+      <rect x="246" y="133" width="156" height="38" rx="6"/><rect x="126" y="202" width="151" height="38" rx="6"/>
+      <rect x="92" y="242" width="201" height="38" rx="6"/><rect x="311" y="311" width="154" height="38" rx="6"/>
+    </g>
+    <g fill="#e2e9ec" font-size="25">
+      <text x="97" y="161">ExampleCo's <tspan fill="#ffca97" font-weight="bold">API gateway</tspan><tspan dx="4"> receives requests.</tspan></text>
+      <text x="97" y="230">Its <tspan fill="#ffca97" font-weight="bold">worker pool</tspan><tspan dx="4"> reads jobs from a</tspan></text>
+      <text x="97" y="270"><tspan fill="#ffca97" font-weight="bold">message broker</tspan>.</text>
+      <text x="97" y="339">The dependency is <tspan fill="#ffca97" font-weight="bold">PostgreSQL</tspan>.</text>
+    </g>
+    <g fill="#172a32" stroke="#628080" stroke-width="1.6">
+      <rect x="659" y="123" width="216" height="73" rx="12"/><rect x="951" y="123" width="216" height="73" rx="12"/>
+    </g>
+    <g stroke="#c6a378" stroke-width="2.3" stroke-dasharray="6 6" fill="none">
+      <path d="M767 196v87M1059 196v87"/>
+    </g>
+    <g fill="#1e3036" stroke="#e1b382" stroke-width="1.8">
+      <circle cx="767" cy="239" r="16"/><circle cx="1059" cy="239" r="16"/>
+    </g>
+    <g fill="#ffca97" text-anchor="middle" font-weight="bold" font-size="22">
+      <text x="767" y="247">?</text><text x="1059" y="247">?</text>
+    </g>
+    <g fill="#163634" stroke="#76cdb6" stroke-width="2">
+      <rect x="659" y="283" width="216" height="73" rx="12"/><rect x="951" y="283" width="216" height="73" rx="12"/>
+    </g>
+    <g font-size="24" font-weight="bold" text-anchor="middle">
+      <text x="767" y="168" fill="#ecf1f3">API gateway</text><text x="1059" y="168" fill="#ecf1f3">PostgreSQL</text>
+      <text x="767" y="328" fill="#b5f5df">Message broker</text><text x="1059" y="328" fill="#b5f5df">Worker pool</text>
+    </g>
+    <path d="M875 320h67m-10-9 10 9-10 9" stroke="#9be5cb" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="913" y="306" text-anchor="middle" fill="#abead6" font-size="19">jobs</text>
+    <path d="M40 423l17-9 17 9-17 9zM40 431l17 9 17-9m-34 8 17 9 17-9" fill="none" stroke="#f1b484" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="91" y="438" font-size="19" font-weight="bold" fill="#edb98e" letter-spacing="2.6">TRUSTCORE</text>
+    <text x="254" y="438" font-size="20" fill="#afbec7">/</text>
+    <text x="280" y="438" font-size="20" fill="#c6d6dd" letter-spacing="1.5">INFERENCE SURFACE</text>
+    <path d="M668 431h47l-8-7m8 7-8 7" fill="none" stroke="#9be5cb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="731" y="438" fill="#d2e7e5" font-size="21">Stated in text</text>
+    <path d="M911 431h50" fill="none" stroke="#e1b382" stroke-width="2.8" stroke-dasharray="6 5"/>
+    <text x="975" y="438" fill="#d2e7e5" font-size="21">Still unknown</text>
+  </g>
+</svg>
