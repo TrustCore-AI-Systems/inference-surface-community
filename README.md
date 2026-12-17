@@ -22,6 +22,12 @@ In [this fictional draft](examples/architecture-draft.md#L3-L5), the workers rea
 
 Community flags the phrases. We drew the sketch to show where a reader has to guess. [Walk through the evidence](docs/FICTIONAL-CASE.md).
 
+### ☕ Support this free tool
+
+Enjoy this tool? Buy me a coffee to support its development. Contributions are optional.
+
+<a href="https://buymeacoffee.com/fastlanedev"><img src="https://raw.githubusercontent.com/TrustCore-AI-Systems/repo-galaxy/main/assets/buy-me-a-coffee.png" width="312" alt="Buy me a coffee"></a>
+
 ## Try it in 30 seconds
 
 1. [Download the ZIP](https://github.com/TrustCore-AI-Systems/inference-surface-community/archive/refs/heads/main.zip), unzip it and open `demo/index.html` in your browser. The demo works offline.
